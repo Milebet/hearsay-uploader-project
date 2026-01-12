@@ -15,40 +15,59 @@ export default function LoginPage() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const success = login(email, password);
-
+  
     if (!success) {
       setError('Invalid credentials');
       return;
     }
-
-    router.push('/upload');
+  
+    router.replace('/upload');
+    router.refresh();
   };
+  
 
   return (
-    <main>
-      <h1>Login</h1>
-
-      <form onSubmit={handleSubmit}>
-        <input
-          type="email"
-          placeholder="Email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          required
+    <main className="min-h-screen flex flex-col items-center justify-center">
+      <div className="mb-8">
+        <img
+          src="/images/hearsay-logo.svg"
+          alt="Hearsay Logo"
+          className="mx-auto h-20 w-auto"
         />
+      </div>
+      
+      <div className="bg-white p-8 rounded-lg shadow-lg w-full max-w-md">
+        <h1 className="text-2xl font-semibold text-center mb-6 text-gray-800">Login</h1>
 
-        <input
-          type="password"
-          placeholder="Password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          required
-        />
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <input
+            type="email"
+            placeholder="Email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500"
+          />
 
-        {error && <p style={{ color: 'red' }}>{error}</p>}
+          <input
+            type="password"
+            placeholder="Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500"
+          />
 
-        <button type="submit">Sign in</button>
-      </form>
+          {error && <p className="text-red-500 text-sm">{error}</p>}
+
+          <button 
+            type="submit"
+            className="w-full bg-purple-600 hover:bg-purple-700 text-white py-2 px-4 rounded-md transition-colors"
+          >
+            Sign in
+          </button>
+        </form>
+      </div>
     </main>
   );
 }

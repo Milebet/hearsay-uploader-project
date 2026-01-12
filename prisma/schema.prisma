@@ -1,0 +1,16 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model UploadedFile {
+  id        String   @id @default(cuid())
+  name      String
+  size      Int
+  source    String
+  createdAt DateTime @default(now())
+}
