@@ -1,5 +1,5 @@
-import './globals.css';
 import { AuthProvider } from '@/context/AuthContext';
+import './globals.css';
 
 export default function RootLayout({
   children,
@@ -8,8 +8,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body>
-        <AuthProvider>{children}</AuthProvider>
+      <body className="bg-black min-h-screen">
+        <AuthProvider>
+          {children}
+        </AuthProvider>
       </body>
     </html>
   );
