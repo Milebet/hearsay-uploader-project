@@ -13,7 +13,8 @@ export default function Modal({ open, onClose, children }: ModalProps) {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
+    // Use a microtask to avoid synchronous setState in effect
+    Promise.resolve().then(() => setMounted(true));
   }, []);
 
   console.log('Modal render - open:', open, 'mounted:', mounted);

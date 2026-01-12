@@ -18,33 +18,34 @@ export default function FilesPage() {
   const [selectedFile, setSelectedFile] = useState<UploadedFile | null>(null);
 
   useEffect(() => {
-    // Mock data
-    const mockFiles = [
-      {
-        id: '1',
-        name: 'extraction_report.pdf',
-        size: 1024000,
-        source: 'iPhone',
-        createdAt: new Date().toISOString(),
-      },
-      {
-        id: '2',
-        name: 'chat_history.json',
-        size: 512000,
-        source: 'Android',
-        createdAt: new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString(),
-      },
-      {
-        id: '3',
-        name: 'whatsapp_backup.db',
-        size: 2048000,
-        source: 'WhatsApp',
-        createdAt: new Date(Date.now() - 48 * 60 * 60 * 1000).toISOString(),
+    const fetchFiles = async () => {
+      try {
+        const response = await fetch('/api/files');
+        if (!response.ok) {
+          throw new Error('Failed to fetch files');
+        }
+        const data = await response.json();
+        
+        // Transform API data to match interface
+        const transformedFiles = data.map((file: any) => ({
+          id: file.id.toString(),
+          name: file.filename,
+          size: file.size,
+          source: file.source || 'Unknown',
+          createdAt: file.createdAt,
+        }));
+        
+        setFiles(transformedFiles);
+      } catch (error) {
+        console.error('Error fetching files:', error);
+        // Fallback to empty array if fetch fails
+        setFiles([]);
+      } finally {
+        setLoading(false);
       }
-    ];
+    };
 
-    setFiles(mockFiles);
-    setLoading(false);
+    fetchFiles();
   }, []);
 
   return (
@@ -54,41 +55,41 @@ export default function FilesPage() {
       onHeaderButtonClick={() => history.back()}
       showAsModal={true}
     >
-      <div className="bg-white p-6 w-full">
+      <div className="bg-white p-6 w-full max-h-[600px] overflow-y-auto">
         {loading ? (
           <p className="text-center text-gray-600">Loading files...</p>
         ) : (
           <table className="w-full border-collapse rounded-lg overflow-hidden shadow-sm">
-            <thead>
-              <tr className="bg-purple-600">
-                <th className="text-white font-semibold text-left py-3 px-4">Name</th>
-                <th className="text-white font-semibold text-left py-3 px-4">Size (KB)</th>
-                <th className="text-white font-semibold text-left py-3 px-4">Source</th>
-                <th className="text-white font-semibold text-left py-3 px-4">Uploaded</th>
-                <th className="text-white font-semibold text-left py-3 px-4">Action</th>
-              </tr>
-            </thead>
-            <tbody>
-              {files.map((file, index) => (
-                <tr key={file.id} className={index % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
-                  <td className="py-3 px-4 border-b border-gray-200">{file.name}</td>
-                  <td className="py-3 px-4 border-b border-gray-200">{Math.round(file.size / 1024)}</td>
-                  <td className="py-3 px-4 border-b border-gray-200">{file.source}</td>
-                  <td className="py-3 px-4 border-b border-gray-200 text-sm text-gray-600">
-                    {new Date(file.createdAt).toLocaleString()}
-                  </td>
-                  <td className="py-3 px-4 border-b border-gray-200">
-                    <button
-                      className="text-purple-600 hover:text-purple-800 font-medium text-sm"
-                      onClick={() => setSelectedFile(file)}
-                    >
-                      View
-                    </button>
-                  </td>
+              <thead className="sticky top-0">
+                <tr className="bg-purple-600">
+                  <th className="text-white font-semibold text-left py-3 px-4">Name</th>
+                  <th className="text-white font-semibold text-left py-3 px-4">Size (KB)</th>
+                  <th className="text-white font-semibold text-left py-3 px-4">Source</th>
+                  <th className="text-white font-semibold text-left py-3 px-4">Uploaded</th>
+                  <th className="text-white font-semibold text-left py-3 px-4">Action</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {files.map((file, index) => (
+                  <tr key={file.id} className={index % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
+                    <td className="py-3 px-4 border-b border-gray-200">{file.name}</td>
+                    <td className="py-3 px-4 border-b border-gray-200">{Math.round(file.size / 1024)}</td>
+                    <td className="py-3 px-4 border-b border-gray-200">{file.source}</td>
+                    <td className="py-3 px-4 border-b border-gray-200 text-sm text-gray-600">
+                      {new Date(file.createdAt).toLocaleString()}
+                    </td>
+                    <td className="py-3 px-4 border-b border-gray-200">
+                      <button
+                        className="text-purple-600 hover:text-purple-800 font-medium text-sm"
+                        onClick={() => setSelectedFile(file)}
+                      >
+                        View
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
         )}
       </div>
 

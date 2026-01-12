@@ -36,11 +36,17 @@ hearsay-uploader-project/
 
 - **Authentication System** - Protected routes with login/logout
 - **File Upload Wizard** - Multi-step upload process
-- **Device Extraction** - iPhone and Android device support
-- **Social Media Integration** - Platform-specific extraction workflows
+- **Device Extraction** - iPhone and Android device support (simulated extraction)
+- **Social Media Integration** - Platform-specific extraction workflows (simulated extraction)
 - **File Management** - Upload, view, and organize evidence files
 - **Responsive Design** - Mobile and desktop compatibility
 - **Testing Suite** - Comprehensive test coverage
+
+### Upload Functionality Notes
+
+- **File Upload**: Real file upload functionality is available only when selecting the "Upload files" option
+- **Device Extraction**: iPhone and Android extraction processes are simulated (no actual device connection required)
+- **Social Media Extraction**: Social platform extractions are simulated workflows for demonstration purposes
 
 ## Installation & Setup
 

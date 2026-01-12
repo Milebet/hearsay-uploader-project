@@ -75,7 +75,7 @@ describe('Header Component', () => {
     const logo = screen.getByAltText('Hearsay Logo')
     expect(logo).toBeInTheDocument()
     expect(logo).toHaveAttribute('src', '/images/hearsay-logo.svg')
-    expect(logo).toHaveClass('h-8', 'w-auto')
+    expect(logo).toHaveClass('h-12', 'w-auto')
   })
 
   it('should have proper styling classes', () => {
