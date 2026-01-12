@@ -7,11 +7,16 @@ const eslintConfig = defineConfig([
   ...nextTs,
   // Override default ignores of eslint-config-next.
   globalIgnores([
-    // Default ignores of eslint-config-next:
     ".next/**",
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Additional ignores:
+    "**/*.d.ts",
+    "coverage/**",
+    "jest-coverage/**",
+    "jest.config.js",
+    "jest.setup.js",
   ]),
 ]);
 

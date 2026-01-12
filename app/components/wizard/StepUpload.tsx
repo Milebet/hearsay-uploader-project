@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useRef } from 'react';
+import Image from 'next/image';
 
 const ACCEPTED_FILE_TYPES = [
   '.jpg', '.jpeg', '.png', '.pdf', '.doc', '.docx',
@@ -33,7 +34,7 @@ function StepUpload({ onNext, onBack }: StepUploadProps) {
     try {
       const extension = '.' + file.name.split('.').pop()?.toLowerCase();
 
-      if (!extension || !ACCEPTED_FILE_TYPES.includes(extension as any)) {
+      if (!extension || !ACCEPTED_FILE_TYPES.includes(extension)) {
         throw new Error(
           `File type ${extension} is not supported. Accepted types: ${ACCEPTED_FILE_TYPES.join(', ')}`
         );
@@ -109,7 +110,7 @@ function StepUpload({ onNext, onBack }: StepUploadProps) {
       </div>
 
       <div className="upload-area">
-        <img src="/images/folder.png" alt="Folder" className="folder-icon" />
+        <Image src="/images/folder.png" alt="Folder" width={64} height={64} className="folder-icon" />
         <span className="upload-text">Find files to upload</span>
 
         <button
@@ -142,15 +143,19 @@ function StepUpload({ onNext, onBack }: StepUploadProps) {
         <div className="files-list">
           {selectedFiles.map((file) => (
             <div key={file.id} className="file-item">
-              <img
+              <Image
                 src="/images/check-circle.png"
                 alt="Added"
+                width={20}
+                height={20}
                 className="file-icon"
               />
               <span className="file-name">{file.name}</span>
-              <img
+              <Image
                 src="/images/x.png"
                 alt="Remove"
+                width={16}
+                height={16}
                 className="remove-icon"
                 onClick={() => removeFile(file.id)}
               />

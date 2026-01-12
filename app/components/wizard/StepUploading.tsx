@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
+import Image from 'next/image';
 
 interface StepUploadingProps {
   files: File[];
@@ -24,74 +25,68 @@ function StepUploading({
     (sourceType === 'non-phone' ? 'Files' : sourceType) ||
     'Files';
 
-    useEffect(() => {
-      if (hasStarted) return;
-      
-      let interval: NodeJS.Timeout;
-      setHasStarted(true);
-    
-      const processUpload = async () => {
-        // Case 1: Upload files - real API call
-        if (files && files.length > 0) {
-          try {
-            console.log('Starting file upload...');
-            const formData = new FormData();
-            files.forEach((file) => formData.append('files', file));
-    
-            const res = await fetch('/api/upload', {
-              method: 'POST',
-              body: formData,
-            });
-    
-            if (!res.ok) throw new Error('Upload failed');
-            console.log('Upload successful, starting progress...');
-    
-            // Simulate progress after successful upload
-            let current = 0;
-            interval = setInterval(() => {
-              current += 10;
-              setProgress(current);
-              console.log('Progress:', current);
-    
-              if (current >= 100) {
-                clearInterval(interval);
-                setTimeout(onComplete, 500);
-              }
-            }, 300);
-          } catch (err) {
-            console.error('Upload failed:', err);
-            setError('Upload Error');
+  const processUpload = useCallback(async () => {
+    // Case 1: Upload files - real API call
+    if (files && files.length > 0) {
+      try {
+        console.log('Starting file upload...');
+        const formData = new FormData();
+        files.forEach((file) => formData.append('files', file));
+
+        const res = await fetch('/api/upload', {
+          method: 'POST',
+          body: formData,
+        });
+
+        if (!res.ok) throw new Error('Upload failed');
+        console.log('Upload successful, starting progress...');
+
+        // Simulate progress after successful upload
+        let current = 0;
+        const interval = setInterval(() => {
+          current += 10;
+          setProgress(current);
+          console.log('Progress:', current);
+
+          if (current >= 100) {
+            clearInterval(interval);
+            setTimeout(onComplete, 500);
           }
+        }, 300);
+      } catch (err) {
+        console.error('Upload failed:', err);
+        setError('Upload Error');
+      }
+    }
+    // Case 2: iPhone/Android/Social networks - simulate process only
+    else if (sourceType === 'iphone' || sourceType === 'android' || socialPlatform) {
+      console.log('Starting simulation for:', sourceType || socialPlatform);
+      // Just simulate the progress without API call
+      let current = 0;
+      const interval = setInterval(() => {
+        current += 10;
+        setProgress(current);
+        console.log('Simulation progress:', current);
+
+        if (current >= 100) {
+          clearInterval(interval);
+          setTimeout(onComplete, 500);
         }
-        // Case 2: iPhone/Android/Social networks - simulate process only
-        else if (sourceType === 'iphone' || sourceType === 'android' || socialPlatform) {
-          console.log('Starting simulation for:', sourceType || socialPlatform);
-          // Just simulate the progress without API call
-          let current = 0;
-          interval = setInterval(() => {
-            current += 10;
-            setProgress(current);
-            console.log('Simulation progress:', current);
+      }, 300);
+    }
+    // Case 3: No files and no source - error
+    else {
+      console.log('No files or source selected');
+      setError('No files or source selected');
+    }
+  }, [files, sourceType, socialPlatform, onComplete]);
+
+  useEffect(() => {
+    if (hasStarted) return;
     
-            if (current >= 100) {
-              clearInterval(interval);
-              setTimeout(onComplete, 500);
-            }
-          }, 300);
-        }
-        // Case 3: No files and no source - error
-        else {
-          console.log('No files or source selected');
-          setError('No files or source selected');
-        }
-      };
-    
-      processUpload();
-    
-      return () => {
-        if (interval) clearInterval(interval);
-      };
-    }, []);
+    setHasStarted(true);
+    processUpload();
+  }, [hasStarted, processUpload]);
 
   if (error) {
     return (
@@ -106,9 +101,11 @@ function StepUploading({
         </div>
 
         <div className="progress-wrapper">
-          <img
+          <Image
             src="/images/uploading.png"
             alt="Upload Error"
+            width={80}
+            height={80}
             className="uploading-icon"
           />
           <p className="error-text">{error}</p>
@@ -129,9 +126,11 @@ function StepUploading({
       </div>
 
       <div className="progress-wrapper">
-        <img
+        <Image
           src="/images/uploading.png"
           alt="Uploading"
+          width={80}
+          height={80}
           className="uploading-icon"
         />
         <div className="progress-bar">

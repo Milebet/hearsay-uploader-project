@@ -22,7 +22,7 @@ interface WizardContainerProps {
   onExitCase?: () => void;
 }
 
-export default function WizardContainer({ onExitCase }: WizardContainerProps) {
+export default function WizardContainer({ }: WizardContainerProps) {
   const [step, setStep] = useState<Step>(STEPS.START);
   const [sourceType, setSourceType] = useState<SourceType | null>(null);
   const [socialPlatform, setSocialPlatform] = useState<string | null>(null);

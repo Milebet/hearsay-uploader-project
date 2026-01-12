@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Image from 'next/image';
 import ProtectedLayout from '../components/ProtectedLayout';
 import Modal from '../components/Modal';
 
@@ -27,9 +28,15 @@ export default function FilesPage() {
         const data = await response.json();
         
         // Transform API data to match interface
-        const transformedFiles = data.map((file: any) => ({
+        const transformedFiles = data.map((file: {
+          id: string;
+          name: string;
+          size: number;
+          source: string;
+          createdAt: string;
+        }) => ({
           id: file.id.toString(),
-          name: file.filename,
+          name: file.name,
           size: file.size,
           source: file.source || 'Unknown',
           createdAt: file.createdAt,
@@ -101,9 +108,11 @@ export default function FilesPage() {
             </h2>
             
             <div className="mb-4">
-              <img
+              <Image
                 src={`/api/files/${selectedFile.id}`}
                 alt={selectedFile.name}
+                width={400}
+                height={300}
                 className="max-w-full max-h-96 object-contain mx-auto rounded-lg shadow-md"
                 onError={(e) => {
                   e.currentTarget.style.display = 'none';

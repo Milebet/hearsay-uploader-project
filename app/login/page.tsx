@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
 
@@ -29,9 +30,11 @@ export default function LoginPage() {
   return (
     <main className="min-h-screen flex flex-col items-center justify-center">
       <div className="mb-8">
-        <img
+        <Image
           src="/images/hearsay-logo.svg"
           alt="Hearsay Logo"
+          width={80}
+          height={80}
           className="mx-auto h-20 w-auto"
         />
       </div>

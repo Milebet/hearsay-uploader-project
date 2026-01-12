@@ -1,4 +1,5 @@
 import { ReactNode } from 'react';
+import Image from 'next/image';
 
 const COMPLETION_CONFIG = {
   TITLE: 'Files Uploaded Successfully',
@@ -11,9 +12,11 @@ const COMPLETION_CONFIG = {
 } as const;
 
 const CompletionIcon = (): JSX.Element => (
-  <img
+  <Image
     src={COMPLETION_CONFIG.DOCUMENT_ICON}
     alt="Document"
+    width={64}
+    height={64}
     className="completion-icon"
   />
 );
@@ -79,15 +82,19 @@ function StepCompleted({
 
       <div className="actions">
         <ActionButton onClick={onRestart}>
-          <img
+          <Image
             src={COMPLETION_CONFIG.SEARCH_ICON}
             alt="Search"
+            width={20}
+            height={20}
             className="button-icon"
           />
           Share more files
-          <img
+          <Image
             src={COMPLETION_CONFIG.ARROW_ICON}
             alt="Arrow Right"
+            width={20}
+            height={20}
             className="button-icon"
           />
         </ActionButton>

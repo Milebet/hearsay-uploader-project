@@ -1,24 +1,31 @@
 'use client';
 
-import { useState } from 'react';
-import Modal from './components/Modal';
-import WizardContainer from './components/wizard/WizardContainer';
+import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
 
 export default function HomePage() {
-  const [open, setOpen] = useState(false);
+  const router = useRouter();
+  const [isLoading, setIsLoading] = useState(true);
 
-  return (
-    <main className="flex min-h-screen items-center justify-center">
-      <button
-        onClick={() => setOpen(true)}
-        className="rounded-lg bg-purple-600 px-6 py-3 text-white font-semibold"
-      >
-        Upload files
-      </button>
+  useEffect(() => {
+    const isAuthenticated = document.cookie.includes('session=true');
+    
+    if (isAuthenticated) {
+      router.replace('/upload');
+    } else {
+      router.replace('/login');
+    }
+    
+    Promise.resolve().then(() => setIsLoading(false));
+  }, [router]);
 
-      <Modal open={open} onClose={() => setOpen(false)}>
-        <WizardContainer onExitCase={() => setOpen(false)} />
-      </Modal>
-    </main>
-  );
+  if (isLoading) {
+    return (
+      <main className="flex min-h-screen items-center justify-center bg-black">
+        <div className="text-white">Redirecting...</div>
+      </main>
+    );
+  }
+
+  return null;
 }
